@@ -1,0 +1,8 @@
+{
+  "name": "causross-open",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=23.6.0" },
+  "scripts": { "test": "node --test \"filter/*.test.ts\"" }
+}
