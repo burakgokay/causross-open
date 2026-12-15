@@ -1,6 +1,6 @@
 # causross: verine dokunan kod
 
-[causross](https://causross.com), Supabase + Vercel uygulamandaki bir hataya hangi değişikliğin (bir migration, silinen bir RLS politikası, bir deploy) yol açtığını bulur. Bunun için hata loglarını ve veritabanının yapısını okur. Bu depoda verine dokunan parçalar var; hiçbir şeyi bağlamadan önce okuyabilirsin.
+[causross](https://causross.com), uygulamandaki bir hataya hangi değişikliğin (bir migration, bir deploy, bir ortam değişkeni, silinen bir RLS politikası) yol açtığını bulur. Bunun için hata loglarını, veritabanının yapısını ve uygulamanın kendisi hakkında bildirdiklerini okur. Bu depoda verine dokunan parçalar var; hiçbir şeyi bağlamadan önce okuyabilirsin.
 
 [English](README.md)
 
@@ -10,6 +10,7 @@
 | [queries/queries.sql](queries/queries.sql) | Supabase OAuth ile bağlanan bir veritabanında çalıştırdığımız bütün SQL sorguları. |
 | [install/install.sql](install/install.sql) | Supabase hesabını bağlamak istemezsen kendin çalıştırdığın betik. |
 | [install/uninstall.sql](install/uninstall.sql) | O betiğin kurduğu her şeyi kaldırır. pg_net ve pg_cron eklentileri açık kalır. |
+| [nextjs/src](nextjs/src) | Uygulamanın içinde çalışan `@causross/nextjs` paketi. Gönderebileceği her şey [index.ts](nextjs/src/index.ts) içindeki `Report` tipinde. |
 
 Bu dosyalar canlıdaki kodumuzdan üretilir. Sebebi bulan motor açık kaynak değildir.
 
@@ -32,6 +33,17 @@ Testleri Node 23.6 ya da üstüyle çalıştır:
 ```
 npm test
 ```
+
+## Paket
+
+`@causross/nextjs` uygulamanın içinde çalışır, bu yüzden tamamı burada. Bildirdikleri:
+
+- hangi sürümün çalıştığı (commit ve deploy, barındırma servisinin kendi değişkenlerinden);
+- `check` listesine yazdığın ortam değişkenleri için: var, boş ya da yok; değeri asla;
+- hatalı istekler: yöntem, adres kalıbı (`/orders/[id]`, gerçek adres asla), durum kodu ve temizlenmiş hata;
+- dakikalık hatalı ve başarılı istek sayıları.
+
+İstek gövdesini, başlıkları, çerezleri, SQL metnini ve sorgu parametrelerini hiç okumaz. `preview: true` ile göndereceğini ekrana yazar, hiçbir şey göndermez. Yalnızca canlı ortamda çalışır; `CAUSROSS_KEY` yoksa hiçbir şey yapmaz.
 
 ## Kendin kontrol et
 

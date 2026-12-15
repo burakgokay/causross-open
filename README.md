@@ -1,6 +1,6 @@
 # causross: the code that touches your data
 
-[causross](https://causross.com) finds which change (a migration, a dropped RLS policy, a deploy) caused an error in a Supabase + Vercel app. To do that it reads your error logs and your database's structure. This repository holds the parts that touch your data, so you can read them before you connect anything.
+[causross](https://causross.com) finds which change (a migration, a deploy, an environment variable, a dropped RLS policy) caused an error in your app. To do that it reads your error logs, your database's structure and what your app reports about itself. This repository holds the parts that touch your data, so you can read them before you connect anything.
 
 [Türkçe](README.tr.md)
 
@@ -10,6 +10,7 @@
 | [queries/queries.sql](queries/queries.sql) | Every SQL query we run on a database connected with Supabase OAuth. |
 | [install/install.sql](install/install.sql) | The script you run yourself if you'd rather not connect your Supabase account. |
 | [install/uninstall.sql](install/uninstall.sql) | Removes everything that script created. The pg_net and pg_cron extensions stay enabled. |
+| [nextjs/src](nextjs/src) | The `@causross/nextjs` package that runs inside your app. Everything it can send is the `Report` type in [index.ts](nextjs/src/index.ts). |
 
 These files are generated from our production code. The engine that works out the cause is not open source.
 
@@ -32,6 +33,17 @@ Run its tests with Node 23.6 or later:
 ```
 npm test
 ```
+
+## The package
+
+`@causross/nextjs` runs inside your app, so here is all of it. It reports:
+
+- which version is running (commit and deploy, from your host's own variables);
+- for the environment variables you list in `check`: set, empty or missing, never the value;
+- failing requests: method, route template (`/orders/[id]`, never the real address), status and a cleaned error;
+- per-minute counts of failed and successful requests.
+
+It never reads request bodies, headers, cookies, SQL text or query parameters. With `preview: true` it prints what it would send and sends nothing. It runs only in production and does nothing without `CAUSROSS_KEY`.
 
 ## Check it yourself
 

@@ -4,5 +4,5 @@
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=23.6.0" },
-  "scripts": { "test": "node --test \"filter/*.test.ts\"" }
+  "scripts": { "test": "node --test \"filter/*.test.ts\" \"nextjs/*.test.ts\"" }
 }
